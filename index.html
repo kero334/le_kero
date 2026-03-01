@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Kero | Une Expérience Gastronomique Française</title>
+    
+    <!-- Google Fonts: Playfair Display for headings, Lato for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0a0a0a',
+                        darker: '#050505',
+                        gold: '#D4AF37',
+                        'gold-light': '#F3E5AB',
+                        ivory: '#FFFFF0',
+                        'neutral-850': '#1f1f1f',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(10, 10, 10, 0.3), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for specific animations and details -->
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #FFFFF0;
+        }
+        
+        /* Smooth Fade-in classes for JS Observer */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Luxury Card Hover Effect */
+        .luxury-card {
+            transition: all 0.4s ease;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            background: linear-gradient(145deg, #121212 0%, #0a0a0a 100%);
+        }
+        .luxury-card:hover {
+            border-color: #D4AF37;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px -10px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Image hover zoom */
+        .img-container {
+            overflow: hidden;
+        }
+        .img-container img {
+            transition: transform 0.7s ease;
+        }
+        .luxury-card:hover .img-container img {
+            transform: scale(1.05);
+        }
+
+        /* Custom Input Styling for Reservation */
+        .luxury-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 240, 0.3);
+            color: #FFFFF0;
+            padding: 10px 0;
+            transition: border-color 0.3s ease;
+            width: 100%;
+        }
+        .luxury-input:focus {
+            outline: none;
+            border-bottom-color: #D4AF37;
+        }
+        .luxury-input::placeholder {
+            color: rgba(255, 255, 240, 0.4);
+            font-weight: 300;
+        }
+        
+        /* For dark calendar icon on date input */
+        ::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            opacity: 0.5;
+            cursor: pointer;
+        }
+
+        /* Tab active state */
+        .tab-active {
+            color: #D4AF37;
+            border-bottom: 2px solid #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-dark/80 backdrop-blur-md border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl tracking-widest text-gold">LE KERO</a>
+            <div class="hidden md:flex space-x-8 text-sm tracking-widest uppercase font-light">
+                <a href="#about" class="hover:text-gold transition-colors duration-300">L'Histoire</a>
+                <a href="#menu" class="hover:text-gold transition-colors duration-300">Le Menu</a>
+                <a href="#reservation" class="hover:text-gold transition-colors duration-300">Réservation</a>
+            </div>
+            <a href="#reservation" class="hidden md:block border border-gold text-gold px-6 py-2 text-sm uppercase tracking-wider hover:bg-gold hover:text-dark transition-colors duration-300">Book a Table</a>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-ivory focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark/40 via-dark/60 to-dark"></div>
+        <div class="relative z-10 text-center px-4 max-w-4xl fade-in-up">
+            <p class="text-gold tracking-[0.3em] uppercase text-sm mb-6">Maison de Gastronomie</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-6 font-normal drop-shadow-lg text-ivory">Le Kero</h1>
+            <p class="text-lg md:text-xl font-light tracking-wide mb-10 text-ivory/80 italic font-serif">"Une Expérience Gastronomique Française"</p>
+            <a href="#menu" class="inline-block border border-gold/50 bg-dark/30 backdrop-blur-sm text-ivory px-10 py-4 uppercase tracking-widest text-sm hover:bg-gold hover:text-dark hover:border-gold transition-all duration-500">Discover Our Menu</a>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-gold/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <!-- Featured Dish / Introduction -->
+    <section id="about" class="py-24 md:py-32 bg-dark">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2 fade-in-up">
+                    <div class="relative p-2 border border-gold/20">
+                        <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384209/Tournedos_Rossini_uybato.jpg" alt="Tournedos Rossini" class="w-full h-[500px] object-cover filter brightness-90">
+                        <div class="absolute -bottom-6 -right-6 bg-darker p-6 border border-gold/30 hidden md:block">
+                            <p class="font-serif text-gold text-xl italic">Signature</p>
+                            <p class="tracking-widest uppercase text-xs mt-1">Tournedos Rossini</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 fade-in-up" style="transition-delay: 200ms;">
+                    <h2 class="font-serif text-4xl md:text-5xl mb-6 text-ivory">L'Art de la Perfection</h2>
+                    <div class="w-12 h-0.5 bg-gold mb-8"></div>
+                    <p class="text-ivory/70 font-light leading-relaxed mb-6">
+                        At Le Kero, we orchestrate a symphony of flavors inspired by the timeless traditions of Parisian fine dining. Every plate is a canvas, and every ingredient is selected with uncompromising precision.
+                    </p>
+                    <p class="text-ivory/70 font-light leading-relaxed mb-10">
+                        Experience our signature <em>Tournedos Rossini</em>, an exquisite beef fillet crowned with premium foie gras and delicate black truffle slices. A true homage to classical French culinary arts.
+                    </p>
+                    <a href="#reservation" class="text-gold uppercase tracking-widest text-sm border-b border-gold pb-1 hover:text-ivory hover:border-ivory transition-colors duration-300">Reserve Your Experience</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Menu Section -->
+    <section id="menu" class="py-24 bg-darker border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in-up">
+                <p class="text-gold tracking-[0.2em] uppercase text-xs mb-4">À La Carte</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-ivory">Le Menu Raffiné</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto mt-6"></div>
+            </div>
+
+            <!-- Menu Navigation Tabs -->
+            <div class="flex flex-wrap justify-center gap-8 mb-16 border-b border-white/10 pb-4 fade-in-up" style="transition-delay: 100ms;">
+                <button class="menu-tab tab-active uppercase tracking-widest text-sm pb-2 text-ivory/60 hover:text-gold transition-colors" data-target="appetizers">Appetizers</button>
+                <button class="menu-tab uppercase tracking-widest text-sm pb-2 text-ivory/60 hover:text-gold transition-colors" data-target="mains">Main Course</button>
+                <button class="menu-tab uppercase tracking-widest text-sm pb-2 text-ivory/60 hover:text-gold transition-colors" data-target="desserts">Desserts</button>
+                <button class="menu-tab uppercase tracking-widest text-sm pb-2 text-ivory/60 hover:text-gold transition-colors" data-target="drinks">Drinks</button>
+            </div>
+
+            <!-- Menu Content -->
+            <div class="menu-content-container relative min-h-[600px]">
+                
+                <!-- Appetizers -->
+                <div id="appetizers" class="menu-section absolute w-full top-0 left-0 transition-opacity duration-500 opacity-100 z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Item 16: Foie Gras -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384209/Foie_Gras_de_Canard_Mi-Cuit_wlfsw5.jpg" alt="Foie Gras" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Foie Gras de Canard Mi-Cuit</h3>
+                                    <span class="text-gold font-sans tracking-wider">950 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Half-cooked premium duck liver, served with artisanal fig jam and toasted brioche.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">كبد البط الفاخر نصف المطهو، يقدم مع مربى التين وخبز البريوش المحمص.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 17: Escargots -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384211/Escargots_de_Bourgogne_i8ys6j.jpg" alt="Escargots" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Escargots de Bourgogne</h3>
+                                    <span class="text-gold font-sans tracking-wider">650 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Classic baked escargots submerged in a rich garlic, herb, and butter emulsion.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">قواقع إسكارجو مخبوزة بصلصة الزبدة، الثوم، والبقدونس.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 18: Coquilles Saint-Jacques -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384207/Coquilles_Saint-Jacques_Po%C3%AAl%C3%A9es_ppymjw.jpg" alt="Scallops" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Coquilles Saint-Jacques Poêlées</h3>
+                                    <span class="text-gold font-sans tracking-wider">750 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Pan-seared premium scallops delicately finished with a fresh lemon-butter sauce.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">محار السكالوب المحمر بصوص الزبدة والليمون الطازج.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 19: Soupe à l'Oignon -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384208/Soupe_%C3%A0_l_Oignon_Gratin%C3%A9e_tmthuh.jpg" alt="Soupe à l'Oignon Gratinée" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Soupe à l'Oignon Gratinée</h3>
+                                    <span class="text-gold font-sans tracking-wider">350 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Classic French onion soup topped with toasted baguette and melted Gruyère cheese.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">شوربة البصل الفرنسية المغطاة بخبز محمص وجبن الغرويير الذائب.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 20: Tartare de Saumon -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384208/Tartare_de_Saumon_awkbuo.jpg" alt="Tartare de Saumon" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Tartare de Saumon</h3>
+                                    <span class="text-gold font-sans tracking-wider">580 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Freshly prepared salmon tartare delicately seasoned, served with creamy avocado and a touch of lemon.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">تارتار السلمون الطازج المتبل بعناية مع الأفوكادو والليمون.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Courses -->
+                <div id="mains" class="menu-section absolute w-full top-0 left-0 transition-opacity duration-500 opacity-0 pointer-events-none z-0">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Item 1: Chateaubriand -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col sm:flex-row h-auto sm:h-64">
+                            <div class="img-container w-full sm:w-2/5 h-48 sm:h-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384206/Chateaubriand_udvkqk.jpg" alt="Chateaubriand" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6 sm:p-8 w-full sm:w-3/5 flex flex-col justify-center">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="font-serif text-2xl text-ivory">Chateaubriand</h3>
+                                    <span class="text-gold font-sans tracking-wider text-lg">2800 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-4">The finest center-cut beef tenderloin, masterfully grilled and accompanied by our signature herb butter sauce.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-3">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">شاتوبريان (أفخر قطع اللحم البقري لشخصين بصوص زبدة الأعشاب)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 2: Tournedos Rossini -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col sm:flex-row h-auto sm:h-64">
+                            <div class="img-container w-full sm:w-2/5 h-48 sm:h-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384209/Tournedos_Rossini_uybato.jpg" alt="Tournedos Rossini" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6 sm:p-8 w-full sm:w-3/5 flex flex-col justify-center">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="font-serif text-2xl text-ivory">Tournedos Rossini</h3>
+                                    <span class="text-gold font-sans tracking-wider text-lg">3500 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-4">Exquisite beef fillet crowned with rich foie gras and shaved black truffles, finished with a Madeira demi-glace.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-3">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">تورنيدو روسيني (فيليه لحم يعلوه كبدة الأوز وشرائح الكمأة السوداء)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 3: Magret de Canard -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col sm:flex-row h-auto sm:h-64">
+                            <div class="img-container w-full sm:w-2/5 h-48 sm:h-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384211/Magret_de_Canard_fgrybn.jpg" alt="Magret de Canard" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6 sm:p-8 w-full sm:w-3/5 flex flex-col justify-center">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="font-serif text-2xl text-ivory">Magret de Canard</h3>
+                                    <span class="text-gold font-sans tracking-wider text-lg">1350 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-4">Slow-roasted duck breast prepared to a perfect rosy hue, balanced with a tart and sweet wild cranberry reduction.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-3">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">صدر البط المشوي والمطهو ببطء مع صوص التوت البري اللاذع</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 4: Filet Mignon au Poivre -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col sm:flex-row h-auto sm:h-64">
+                            <div class="img-container w-full sm:w-2/5 h-48 sm:h-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384208/Filet_Mignon_au_Poivre_s2lmp0.jpg" alt="Filet Mignon au Poivre" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6 sm:p-8 w-full sm:w-3/5 flex flex-col justify-center">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="font-serif text-2xl text-ivory">Filet Mignon au Poivre</h3>
+                                    <span class="text-gold font-sans tracking-wider text-lg">1400 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-4">Tender filet mignon encrusted in crushed peppercorns, served with a velvety, rich black pepper cognac sauce.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-3">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">فيليه مينيون بصوص الفلفل الأسود الكلاسيكي والغني</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 5: Bouillabaisse -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col sm:flex-row h-auto sm:h-64 md:col-span-2 lg:col-span-1">
+                            <div class="img-container w-full sm:w-2/5 h-48 sm:h-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384208/Bouillabaisse_mborgc.jpg" alt="Bouillabaisse" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6 sm:p-8 w-full sm:w-3/5 flex flex-col justify-center">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="font-serif text-2xl text-ivory">Bouillabaisse</h3>
+                                    <span class="text-gold font-sans tracking-wider text-lg">1600 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-4">A luxurious traditional Marseille seafood stew, brimming with fresh catch and an aromatic saffron-infused broth.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-3">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">بويابيس (حساء المأكولات البحرية والأسماك الفاخر على طريقة مرسيليا)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div id="desserts" class="menu-section absolute w-full top-0 left-0 transition-opacity duration-500 opacity-0 pointer-events-none z-0">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+                        <!-- Item 11: Crème Brûlée -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384208/Cr%C3%A8me_Br%C3%BBl%C3%A9e_%C3%A0_la_Vanille_ahw2ci.jpg" alt="Crème Brûlée à la Vanille" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Crème Brûlée à la Vanille</h3>
+                                    <span class="text-gold font-sans tracking-wider">350 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Classic crème brûlée infused with authentic Madagascar vanilla, topped with a perfectly caramelized sugar crust.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">كريم بروليه كلاسيكي بفانيليا مدغشقر الأصلية وقشرة السكر المكرملة.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 12: Soufflé au Chocolat -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384207/Souffl%C3%A9_au_Chocolat_dsvvv7.jpg" alt="Soufflé au Chocolat" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Soufflé au Chocolat</h3>
+                                    <span class="text-gold font-sans tracking-wider">550 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Warm dark chocolate soufflé, baked to order to ensure the perfect light and airy texture.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">سوفليه الشوكولاتة الداكنة الساخن (يُخبز عند الطلب لضمان الهشاشة).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 13: Opéra Cake -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384206/Op%C3%A9ra_Cake_hmqgn2.jpg" alt="Opéra Cake" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Opéra Cake</h3>
+                                    <span class="text-gold font-sans tracking-wider">500 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Luxurious Opéra cake with delicate layers of almond sponge, coffee syrup, and rich chocolate ganache.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">كيك الأوبرا الفاخر بطبقات اللوز، القهوة، وجناش الشوكولاتة.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 14: Mille-feuille Traditionnel -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384210/Mille-feuille_Traditionnel_pwgh35.jpg" alt="Mille-feuille Traditionnel" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Mille-feuille Traditionnel</h3>
+                                    <span class="text-gold font-sans tracking-wider">380 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Classic French mille-feuille featuring layers of crisp puff pastry and rich vanilla cream.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">ميلفوي فرنسي كلاسيكي بطبقات العجين الهش وكريمة الفانيليا الغنية.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 15: Tarte Tatin -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384209/Tarte_Tatin_gzi6gn.jpg" alt="Tarte Tatin" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Tarte Tatin</h3>
+                                    <span class="text-gold font-sans tracking-wider">400 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Warm, deeply caramelized upside-down apple tart baked in a flaky crust, served with pure Madagascar vanilla ice cream.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">تارت التفاح المكرمل المقلوب، يقدم دافئاً مع آيس كريم الفانيليا.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drinks -->
+                <div id="drinks" class="menu-section absolute w-full top-0 left-0 transition-opacity duration-500 opacity-0 pointer-events-none z-0">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+                        <!-- Le Kero Signature -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384210/Le_Kero_Signature_wp6qx0.jpg" alt="Le Kero Signature" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Le Kero Signature</h3>
+                                    <span class="text-gold font-sans tracking-wider">350 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Our secret house mocktail featuring peach extract, thyme, and sparkling water.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">موكتيل المحل السري بمستخلص الخوخ، الزعتر، والمياه الفوارة.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Virgin French 75 -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384209/Virgin_French_75_whchfj.jpg" alt="Virgin French 75" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Virgin French 75</h3>
+                                    <span class="text-gold font-sans tracking-wider">400 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Luxurious sparkling grape mocktail balanced perfectly with fresh lemon juice and simple syrup.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">موكتيل العنب الفوار الفاخر (بدون كحول) مع عصير الليمون وشراب السكر.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Fleur de Sureau -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384210/Fleur_de_Sureau_xgjj4j.jpg" alt="Fleur de Sureau" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Fleur de Sureau</h3>
+                                    <span class="text-gold font-sans tracking-wider">350 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Premium elderflower cordial served delightfully refreshing with crisp green apple notes.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">شراب زهرة البيلسان الفاخر والمنعش مع التفاح الأخضر.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Café Kero (Filtre) -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384206/Caf%C3%A9_Kero_Filtre_omyhyu.jpg" alt="Café Kero" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Café Kero (Filtre)</h3>
+                                    <span class="text-gold font-sans tracking-wider">250 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Specialty drip coffee expertly brewed with Le Kero's exclusive artisan blend.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">قهوة مقطرة بخلطة "كيرو" الخاصة للقهوة المختصة.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chocolat Chaud Français -->
+                        <div class="luxury-card rounded-lg overflow-hidden group flex flex-col">
+                            <div class="img-container h-64 w-full flex-shrink-0">
+                                <img src="https://res.cloudinary.com/dwjirqybs/image/upload/v1772384210/Chocolat_Chaud_Fran%C3%A7ais_n4zzy5.jpg" alt="Chocolat Chaud Français" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-serif text-xl text-ivory w-3/4">Chocolat Chaud Français</h3>
+                                    <span class="text-gold font-sans tracking-wider">280 EGP</span>
+                                </div>
+                                <p class="text-sm text-ivory/60 font-light leading-relaxed mb-5">Thick, intensely rich traditional French hot chocolate made with premium melted cocoa.</p>
+                                <div class="mt-auto border-t border-gold/10 pt-4">
+                                    <p class="text-sm text-gold-light/90 font-sans leading-relaxed text-right" dir="rtl">شوكولاتة ساخنة فرنسية كثيفة وغنية بالكاكاو الفاخر.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-24 bg-dark relative border-t border-white/5 overflow-hidden">
+        <!-- Subtle background element -->
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="font-serif text-4xl md:text-5xl text-ivory mb-6">Réserver une Table</h2>
+                <p class="text-ivory/60 font-light max-w-xl mx-auto">We invite you to secure your table in advance. All reservations and special requests are handled exclusively through our digital concierge service.</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto fade-in-up" style="transition-delay: 200ms;">
+                <!-- Telegram Concierge Card (Primary) -->
+                <div class="relative p-10 md:p-14 luxury-card rounded-lg text-center flex flex-col justify-center border border-gold/20 before:absolute before:inset-0 before:bg-gradient-to-br before:from-gold/5 before:to-transparent before:pointer-events-none shadow-2xl">
+                    <div class="w-20 h-20 mx-auto border border-gold/50 rounded-full flex items-center justify-center mb-8 bg-dark">
+                        <!-- Elegant Telegram Icon -->
+                        <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2L2 11.5L9.5 14.5L13.5 10.5L10.5 15L15 22L21.5 2Z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-3xl text-ivory mb-4">Service de Conciergerie</h3>
+                    <p class="text-base text-ivory/60 font-light leading-relaxed mb-8">
+                        For immediate assistance, bespoke requests, and direct table reservations, please connect with our dedicated concierge via Telegram.
+                    </p>
+                    <div class="mt-auto">
+                        <p class="text-gold font-sans tracking-[0.2em] text-sm uppercase mb-5">@lekero2_bot</p>
+                        <a href="https://t.me/lekero2_bot" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-gold text-dark border border-gold px-10 py-4 uppercase tracking-widest text-sm hover:bg-transparent hover:text-gold transition-all duration-500 w-full sm:w-auto font-medium">
+                            <span>Open Telegram</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker py-16 border-t border-white/5 text-center">
+        <div class="max-w-4xl mx-auto px-6 flex flex-col items-center">
+            <h2 class="font-serif text-3xl tracking-widest text-gold mb-8">LE KERO</h2>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-12 md:gap-24 mb-12 text-sm text-ivory/60 font-light leading-loose tracking-wider">
+                <div>
+                    <p class="text-ivory font-normal uppercase tracking-widest mb-2 text-xs">Address</p>
+                    <p>12 Rue de l'Élégance</p>
+                    <p>Downtown Cairo, Egypt</p>
+                </div>
+                <div>
+                    <p class="text-ivory font-normal uppercase tracking-widest mb-2 text-xs">Hours</p>
+                    <p>Tuesday - Sunday</p>
+                    <p>19:00 - 23:30</p>
+                </div>
+                <div>
+                    <p class="text-ivory font-normal uppercase tracking-widest mb-2 text-xs">Contact</p>
+                    <p>+20 123 456 7890</p>
+                    <p>reservations@lekero.com</p>
+                </div>
+            </div>
+            
+            <div class="w-24 h-[1px] bg-gold/30 mx-auto mb-8"></div>
+            <p class="font-serif italic text-ivory/50 text-lg">"À bientôt, pour une soirée inoubliable."</p>
+            <p class="text-xs text-white/20 mt-12 tracking-widest uppercase">&copy; 2026 Le Kero. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Global fallback for broken images (catches expired Cloudinary links)
+        document.addEventListener('error', function (e) {
+            if (e.target.tagName.toLowerCase() === 'img') {
+                e.target.onerror = null; // Prevent infinite loop
+                // Replace broken image with a premium fine-dining placeholder
+                e.target.src = 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop';
+            }
+        }, true);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Scroll Animations (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Run once
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+
+            // 2. Menu Tab Switching Logic
+            const tabs = document.querySelectorAll('.menu-tab');
+            const sections = document.querySelectorAll('.menu-section');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active state from all tabs
+                    tabs.forEach(t => {
+                        t.classList.remove('tab-active', 'text-gold', 'border-gold');
+                        t.classList.add('text-ivory/60', 'border-transparent');
+                    });
+                    
+                    // Add active state to clicked tab
+                    tab.classList.add('tab-active', 'text-gold');
+                    tab.classList.remove('text-ivory/60', 'border-transparent');
+                    tab.style.borderBottomColor = '#D4AF37';
+
+                    // Hide all sections
+                    sections.forEach(section => {
+                        section.classList.remove('opacity-100', 'z-10');
+                        section.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+                    });
+
+                    // Show target section
+                    const targetId = tab.getAttribute('data-target');
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+                        targetSection.classList.add('opacity-100', 'z-10');
+                    }
+                });
+            });
+
+            // 3. Navbar background effect on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-dark/95', 'shadow-lg');
+                    navbar.classList.remove('bg-dark/80');
+                } else {
+                    navbar.classList.remove('bg-dark/95', 'shadow-lg');
+                    navbar.classList.add('bg-dark/80');
+                }
+            });
+            
+            // Handle initial container height to prevent collapsing during absolute positioning transitions
+            const resizeContainer = () => {
+                const activeSection = document.querySelector('.menu-section.opacity-100');
+                const container = document.querySelector('.menu-content-container');
+                if (activeSection && container) {
+                    container.style.minHeight = activeSection.offsetHeight + 'px';
+                }
+            }
+            
+            window.addEventListener('resize', resizeContainer);
+            tabs.forEach(tab => tab.addEventListener('click', () => setTimeout(resizeContainer, 50)));
+            setTimeout(resizeContainer, 100);
+
+            // 4. Mobile Menu Toggle Logic
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            const toggleMenu = () => {
+                if (mobileMenu) {
+                    mobileMenu.classList.toggle('translate-x-full');
+                    document.body.classList.toggle('overflow-hidden'); // Prevent background scrolling
+                }
+            };
+
+            if (mobileMenuBtn && closeMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMenu);
+                closeMenuBtn.addEventListener('click', toggleMenu);
+                mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+            }
+        });
+    </script>
+</body>
+</html>
